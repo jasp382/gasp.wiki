@@ -4,8 +4,10 @@ Install GASP Dependencies in Ubuntu 18.04
 ### 1 - Install Python and Pip: ###
 
 	sudo apt update
-	sudo apt install python3 python3-pip
-	sudo -H pip3 install --upgrade pip
+	sudo apt install software-properties-common
+	sudo add-apt-repository ppa:deadsnakes/ppa
+	sudo apt install python3.7 python3-pip
+	python3.7 -m pip install --upgrade pip
 
 ### 2 - Install GDAL and GRASS GIS: ###
 
@@ -26,7 +28,16 @@ Install GASP Dependencies in Ubuntu 18.04
 	sudo apt update && sudo apt upgrade
 	
 	# Install PostgreSQL & PostGIS
-	sudo apt install -y postgis
+	sudo apt-get install postgresql-12 postgresql-client-12 postgresql-contrib-12
+
+	# Install PostGIS
+	sudo apt install postgis postgresql-12-postgis-2.5
+	wget https://download.osgeo.org/postgis/source/postgis-3.0.1.tar.gz
+	tar xvzf postgis-3.0.1.tar.gz
+	cd postgis-3.0.1
+	./configure
+	make
+	sudo make install
 	
 	# PostGIS basic configuration
 	sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'admin';"
