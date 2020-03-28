@@ -26,10 +26,11 @@ Install GASP
 
 6 - Create Python Virtual Environment for GASP:
 
-	sudo -H pip3 install virtualenv virtualenvwrapper
+	python3.7 -m pip install virtualenv virtualenvwrapper
 
     echo "export VIRTUALENVWRAPPER_PYTHON=/usr/bin/python3" | sudo tee --append ~/.bashrc
     echo "export WORKON_HOME=~/.virtualenvs" | sudo tee --append ~/.bashrc
+	echo "export VIRTUALENVWRAPPER_VIRTUALENV=/usr/local/bin/virtualenv" | sudo tee --append ~/.bashrc
     echo "source /usr/local/bin/virtualenvwrapper.sh" | sudo tee --append ~/.bashrc
 
     source ~/.bashrc
