@@ -28,21 +28,8 @@ source ~/.bashrc
 
 ### 3 - Install PostgreSQL and PostGIS:
 
-**Install Postgresql:**
-
 ```
-echo 'deb http://apt.postgresql.org/pub/repos/apt/ bionic-pgdg main' | sudo tee --append /etc/apt/sources.list
-wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
-
-sudo apt update && sudo apt upgrade
-
-sudo apt install postgresql-12 postgresql-client-12 postgresql-contrib-12
-```
-
-**Install PostGIS:**
-
-```
-sudo apt install postgis postgresql-12-postgis-3
+sudo apt install postgis
 ```
 	
 **PostGIS basic configuration:**
@@ -54,13 +41,13 @@ sudo -u postgres psql -c "CREATE EXTENSION postgis_topology;"
 sudo -u postgres createdb postgis_template
 sudo -u postgres psql -d postgis_template -c "UPDATE pg_database SET datistemplate=true WHERE datname='postgis_template'"
 sudo -u postgres psql -d postgis_template -c "CREATE EXTENSION hstore;"
-sudo -u postgres psql -d postgis_template -f /usr/share/postgresql/12/contrib/postgis-3.0/postgis.sql
-sudo -u postgres psql -d postgis_template -f /usr/share/postgresql/12/contrib/postgis-3.0/postgis_comments.sql
-sudo -u postgres psql -d postgis_template -f /usr/share/postgresql/12/contrib/postgis-3.0/spatial_ref_sys.sql
-sudo -u postgres psql -d postgis_template -f /usr/share/postgresql/12/contrib/postgis-3.0/rtpostgis.sql
-sudo -u postgres psql -d postgis_template -f /usr/share/postgresql/12/contrib/postgis-3.0/raster_comments.sql
-sudo -u postgres psql -d postgis_template -f /usr/share/postgresql/12/contrib/postgis-3.0/topology.sql
-sudo -u postgres psql -d postgis_template -f /usr/share/postgresql/12/contrib/postgis-3.0/topology_comments.sql
+sudo -u postgres psql -d postgis_template -f /usr/share/postgresql/10/contrib/postgis-3.0/postgis.sql
+sudo -u postgres psql -d postgis_template -f /usr/share/postgresql/10/contrib/postgis-3.0/postgis_comments.sql
+sudo -u postgres psql -d postgis_template -f /usr/share/postgresql/10/contrib/postgis-3.0/spatial_ref_sys.sql
+sudo -u postgres psql -d postgis_template -f /usr/share/postgresql/10/contrib/postgis-3.0/rtpostgis.sql
+sudo -u postgres psql -d postgis_template -f /usr/share/postgresql/10/contrib/postgis-3.0/raster_comments.sql
+sudo -u postgres psql -d postgis_template -f /usr/share/postgresql/10/contrib/postgis-3.0/topology.sql
+sudo -u postgres psql -d postgis_template -f /usr/share/postgresql/10/contrib/postgis-3.0/topology_comments.sql
 ```
 
 ### 4 - Install OSMIUM and OSMOSIS:
