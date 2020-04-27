@@ -9,7 +9,7 @@ How to:
 
 - GASP dependencies installation:
 
-	- [Ubuntu/Debian;](install/install_debian.md)
+	- [Ubuntu;](install/install_ubuntu.md)
 	- [CentOS7;](install/install_centos7.md)
 	- MS Windows (docs under development).
 
